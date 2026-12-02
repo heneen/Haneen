@@ -27,7 +27,7 @@ else {
 }
 /* صفحة كلمة السر */
 async function gate(){
-  root.innerHTML='<div class="center"><div class="box"><div class="em">🔒</div><h2>حكايتنا</h2><div class="words" id="gw"></div><input id="vp" type="password" aria-label="كلمة السر"><button class="btn" id="vb">ادخل</button><div class="err" id="ve"></div></div></div>';
+  root.innerHTML='<div class="center"><div class="box"><div class="em">🔒</div><h2>Haneen</h2><div class="words" id="gw"></div><input id="vp" type="password" aria-label="كلمة السر"><button class="btn" id="vb">ادخل</button><div class="err" id="ve"></div></div></div>';
   var w=[];try{var r=await sb.from("settings").select("value").eq("key","words");w=JSON.parse(r.data[0].value)}catch(e){}
   var el=$("gw"),i=0;if(w.length){el.textContent=w[0];GT=setInterval(function(){el.classList.add("out");setTimeout(function(){i=(i+1)%w.length;el.textContent=w[i];el.classList.remove("out")},800)},4500)}
   async function go(){$("vb").disabled=true;var r=await sb.auth.signInWithPassword({email:CFG.viewerEmail,password:$("vp").value});$("vb").disabled=false;
